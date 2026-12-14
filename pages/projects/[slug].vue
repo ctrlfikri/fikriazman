@@ -60,8 +60,72 @@ const projects = [
     "title": "Coffees",
     "shape": "post",
     "src": "/coffees.png"
+   },
+   {
+    "title": "1",
+    "shape": "post",
+    "src": "/1.webp"
+   },
+   {
+    "title": "2",
+    "shape": "post",
+    "src": "/2.webp"
+   },
+   {
+    "title": "3",
+    "shape": "post",
+    "src": "/3.webp"
+   },
+   {
+    "title": "4",
+    "shape": "post",
+    "src": "/4.webp"
+   },
+   {
+    "title": "5",
+    "shape": "post",
+    "src": "/5.webp"
+   },
+   {
+    "title": "6",
+    "shape": "post",
+    "src": "/6.webp"
+   },
+   {
+    "title": "7",
+    "shape": "post",
+    "src": "/7.webp"
    }
-  ]
+  ],
+  "logo": "/dclogo.png"
+ },
+ {
+  "slug": "dareia-thai",
+  "word": "eat",
+  "name": "Dareia × Thai Food",
+  "line": "A website for a Thai, Western and coffee spot in Farlim, Penang.",
+  "role": "Web design and development",
+  "tools": "Live at dareiacoffeexthaifood.vercel.app",
+  "story": "",
+  "did": [
+   "Menu and ordering flow",
+   "Table and event booking",
+   "Spin-the-wok dish picker",
+   "Set lunch countdown"
+  ],
+  "shots": [
+   {
+    "title": "banner",
+    "shape": "post",
+    "src": "/banner.jpg"
+   },
+   {
+    "title": "cafe",
+    "shape": "post",
+    "src": "/cafe.png"
+   }
+  ],
+  "logo": ""
  },
  {
   "slug": "ctrlpc",
@@ -78,21 +142,32 @@ const projects = [
   ],
   "shots": [
    {
-    "title": "Video 1",
+    "title": "lol1",
     "shape": "tall",
-    "src": ""
+    "src": "/lol1.gif"
    },
    {
-    "title": "Video 2",
+    "title": "lol2",
     "shape": "tall",
-    "src": ""
+    "src": "/lol2.gif"
    },
    {
-    "title": "Landing page",
-    "shape": "wide",
-    "src": ""
+    "title": "lol3",
+    "shape": "tall",
+    "src": "/lol3.gif"
+   },
+   {
+    "title": "lol4",
+    "shape": "tall",
+    "src": "/lol4.gif"
+   },
+   {
+    "title": "lol5",
+    "shape": "tall",
+    "src": "/lol5.gif"
    }
-  ]
+  ],
+  "logo": "/ctrlpclogo.png"
  },
  {
   "slug": "progscale",
@@ -122,7 +197,8 @@ const projects = [
     "shape": "tall",
     "src": ""
    }
-  ]
+  ],
+  "logo": "/progscalelogo.png"
  },
  {
   "slug": "ai-trading",
@@ -153,7 +229,8 @@ const projects = [
     "shape": "tall",
     "src": ""
    }
-  ]
+  ],
+  "logo": "/self-work-logo.png"
  },
  {
   "slug": "ebook",
@@ -169,21 +246,12 @@ const projects = [
   ],
   "shots": [
    {
-    "title": "Cover",
+    "title": "ebook",
     "shape": "post",
-    "src": ""
-   },
-   {
-    "title": "Spread",
-    "shape": "wide",
-    "src": ""
-   },
-   {
-    "title": "Infographic",
-    "shape": "post",
-    "src": ""
+    "src": "/ebook.png"
    }
-  ]
+  ],
+  "logo": ""
  }
 ]
 const route = useRoute()

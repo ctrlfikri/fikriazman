@@ -1,31 +1,27 @@
 <template>
-<main class="fa v"><section><h2>Web showreel</h2><div class="screen"><div class="bar"><span class="url"></span><a class="visit" target="_blank" rel="noopener">Visit site</a></div><div class="view"></div></div><div class="chips tabs"></div><button class="pause" aria-pressed="false">Pause reel</button></section><section><h2>Design and video</h2><p>Drag sideways.</p><div class="film" tabindex="0"></div></section><section><h2>Five things, three crafts</h2><div class="chips filter"><button aria-pressed="true">all</button><button aria-pressed="false">design</button><button aria-pressed="false">video</button><button aria-pressed="false">code</button></div><div class="wall"><article data-c="design"><NuxtLink to="/projects/dareia"><b class="dot">brew</b><div><strong>Dareia Coffee</strong><p>Brand, menus, campaigns</p></div></NuxtLink></article><article data-c="video"><NuxtLink to="/projects/ctrlpc"><b class="dot">play</b><div><strong>CTRLPC</strong><p>TikToks about PC builds</p></div></NuxtLink></article><article data-c="code"><NuxtLink to="/projects/progscale"><b class="dot">ship</b><div><strong>Progscale</strong><p>Web design and development</p></div></NuxtLink></article><article data-c="code"><NuxtLink to="/projects/ai-trading"><b class="dot">bot</b><div><strong>AI Trading</strong><p>AI-assisted trading platform</p></div></NuxtLink></article><article data-c="design"><NuxtLink to="/projects/ebook"><b class="dot">read</b><div><strong>Trading Ebook</strong><p>120 pages of editorial design</p></div></NuxtLink></article></div></section></main>
+<main class="fa v"><section><h2>Six things</h2><p>Drag to spin. Tap one to open it.</p><div class="ring"><NuxtLink class="coin" to="/projects/dareia"><span class="logo"><img src="/dclogo.png" alt="" onerror="this.outerHTML='<b>brew</b>'"></span><strong>Dareia Coffee</strong></NuxtLink><NuxtLink class="coin" to="/projects/dareia-thai"><span class="logo"><b>eat</b></span><strong>Dareia × Thai Food</strong></NuxtLink><NuxtLink class="coin" to="/projects/ctrlpc"><span class="logo"><img src="/ctrlpclogo.png" alt="" onerror="this.outerHTML='<b>play</b>'"></span><strong>CTRLPC</strong></NuxtLink><NuxtLink class="coin" to="/projects/progscale"><span class="logo"><img src="/progscalelogo.png" alt="" onerror="this.outerHTML='<b>ship</b>'"></span><strong>Progscale</strong></NuxtLink><NuxtLink class="coin" to="/projects/ai-trading"><span class="logo"><img src="/self-work-logo.png" alt="" onerror="this.outerHTML='<b>bot</b>'"></span><strong>AI Trading</strong></NuxtLink><NuxtLink class="coin" to="/projects/ebook"><span class="logo"><b>read</b></span><strong>Trading Ebook</strong></NuxtLink></div></section>
+<section><h2>Web showreel</h2><div class="flow"></div><div class="chips"><button class="prev" aria-label="Previous site">←</button><button class="nxt" aria-label="Next site">→</button></div></section>
+<section class="gfx"><h2>Design and video</h2><div class="lane"><div></div></div><div class="lane back"><div></div></div></section></main>
 </template>
 
 <script setup>
 import { onMounted } from 'vue'
 onMounted(() => {
-const fs=[...document.querySelectorAll('.fa .filter button')];
-fs.forEach(b=>b.onclick=()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.fa .wall article').forEach(a=>a.hidden=b.textContent!=='all'&&a.dataset.c!==b.textContent)});
 const LIVE=true;
-// name, address, headline, background, optional screen recording such as '/reel/fx.mp4'
+const q=s=>document.querySelector('.fa '+s),all=s=>[...document.querySelectorAll('.fa '+s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ring=q('.ring'),coins=all('.coin');let a=0,drag=null,moved=0;
+ring.onpointerdown=e=>{drag=e.clientX;moved=0};ring.onpointermove=e=>{if(drag===null)return;a+=(e.clientX-drag)*.008;moved+=Math.abs(e.clientX-drag);drag=e.clientX};ring.onpointerup=ring.onpointerleave=ring.onpointercancel=()=>drag=null;
+coins.forEach(c=>{c.draggable=false;c.addEventListener('click',e=>{if(moved>8){e.preventDefault();e.stopImmediatePropagation()}},true);c.onfocus=()=>a=-coins.indexOf(c)*Math.PI/3});
+(function spin(){if(!ring.isConnected)return;if(drag===null&&!still&&!ring.matches(':hover,:focus-within'))a+=.004;const R=Math.min(ring.clientWidth*.36,430);coins.forEach((c,i)=>{const t=a+i*Math.PI/3,z=Math.cos(t);c.style.transform=`translate3d(${Math.sin(t)*R}px,${z*50}px,0) scale(${.72+z*.28})`;c.style.zIndex=Math.round(z*10)+20;c.style.opacity=.45+.55*(z+1)/2});requestAnimationFrame(spin)})();
 const sites=[['FX Terox','fxrox.vercel.app','Signal-first FX intelligence.','#0d0d0c',''],['Dareia × Thai Food','dareiacoffeexthaifood.vercel.app','Where Thai fire meets café calm.','#D3202A',''],['Geli-Geli Odyssey','oncallmassage.vercel.app','Slow the night down.','#0d0709',''],['Always Ahead','always-ahead-mockup.vercel.app','Freight and logistics.','#1B2E52',''],['HR Research Team','hrresearchteam.vercel.app','The maths behind market moves.','#141414','']];
-// add your files to public/reel/ and type the path as src. shape: tall, post or wide
-const media=[{title:'Short video 1',shape:'tall',src:''},{title:'Poster 1',shape:'post',src:''},{title:'Campaign film',shape:'wide',src:''},{title:'Menu design',shape:'post',src:''},{title:'Short video 2',shape:'tall',src:''},{title:'Ebook spread',shape:'wide',src:''}];
-const q=s=>document.querySelector('.fa '+s),view=q('.view'),tabs=q('.tabs'),pause=q('.pause');
-const video=src=>Object.assign(document.createElement('video'),{src,muted:true,loop:true,playsInline:true});
-let now=0,stop=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function show(i){now=i;const [name,url,line,bg,clip]=sites[i];q('.url').textContent=url;q('.visit').href='https://'+url;view.style.background=bg;
-let el;if(clip){el=video(clip);el.autoplay=true}else if(LIVE){el=Object.assign(document.createElement('iframe'),{src:'https://'+url,title:name,tabIndex:-1})}else{el=Object.assign(document.createElement('strong'),{textContent:line})}
-view.replaceChildren(el);[...tabs.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i))}
-sites.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>show(i);tabs.append(b)});
-new ResizeObserver(()=>view.style.setProperty('--k',view.clientWidth/1280)).observe(view);
-pause.setAttribute('aria-pressed',stop);pause.onclick=()=>{stop=!stop;pause.setAttribute('aria-pressed',stop)};
-show(0);
-const timer=setInterval(()=>{if(!view.isConnected)return clearInterval(timer);if(!stop&&view.offsetParent&&!q('.screen').matches(':hover'))show((now+1)%sites.length)},6000);
-const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()));
-media.forEach(m=>{const f=document.createElement('figure');f.className=m.shape;let el;
-if(!m.src){el=document.createElement('div');el.textContent='your file here'}else if(/\.(mp4|webm)$/i.test(m.src)){el=video(m.src);el.controls=true;seen.observe(el)}else{el=Object.assign(document.createElement('img'),{src:m.src,alt:m.title})}
-f.append(el,Object.assign(document.createElement('figcaption'),{textContent:m.title}));q('.film').append(f)});
+const flow=q('.flow');let now=0;
+const cardsW=sites.map(([name,url,line,bg],i)=>{const el=document.createElement('article');el.innerHTML=`<div class="view" style="background:${bg}"></div><a href="https://${url}" target="_blank" rel="noopener">${name} ↗</a>`;el.onclick=()=>{if(i!==now)show(i)};flow.append(el);return el});
+function show(i){now=(i+sites.length)%sites.length;cardsW.forEach((el,n)=>{let d=(n-now+sites.length)%sites.length;if(d>sites.length/2)d-=sites.length;el.style.transform=`translateX(calc(-50% + ${d*58}%)) scale(${1-Math.abs(d)*.2}) rotateY(${-d*28}deg)`;el.style.zIndex=9-Math.abs(d);el.style.opacity=Math.abs(d)>1?0:1;el.inert=Math.abs(d)>1;
+const [name,url,line,,clip]=sites[n],v=el.firstChild;if(d===0&&clip)v.innerHTML=`<video src="${clip}" autoplay muted loop playsinline></video>`;else if(d===0&&LIVE){v.innerHTML=`<iframe src="https://${url}" title="${name}" tabindex="-1"></iframe>`;v.style.setProperty('--k',v.clientWidth/1280)}else v.innerHTML=`<strong>${line}</strong>`})}
+q('.prev').onclick=()=>show(now-1);q('.nxt').onclick=()=>show(now+1);show(0);
+const timer=setInterval(()=>{if(!flow.isConnected)return clearInterval(timer);if(!still&&flow.offsetParent&&!flow.matches(':hover'))show(now+1)},5000);
+// [file in public/, placeholder shape]
+const rows=[[['horizontal banner-1.webp',2.6],['1.webp',.71],['vertical banner-1.webp',.4],['ramadan-1.webp',1],['crsl-1.jpeg',1],['mednes-1.webp',.71],['horizontal banner-2.webp',2.6],['2.webp',.71],['3.webp',.71],['voucher.png',1.8],['vertical banner-2.webp',.4],['4.webp',.71]],[['mffn-1.webp',1],['horizontal banner-3.webp',2.6],['ramadan-2.webp',1],['crsl-2.png',1],['vertical banner-3.webp',.4],['5.webp',.71],['mednes-2.webp',.71],['6.webp',.71],['ebook.png',.71],['crsl-3.jpg',1],['7.webp',.71],['mokup.png',1.5],['coffees.png',1]]];
+all('.lane>div').forEach((lane,r)=>[...rows[r],...rows[r]].forEach(([f,ratio],i)=>{const img=new Image();img.alt=i<rows[r].length?f.replace(/\.\w+$/,''):'';img.onerror=()=>{const d=document.createElement('span');d.textContent=f;d.style.aspectRatio=ratio;img.replaceWith(d)};lane.append(img);img.src='/'+encodeURIComponent(f)}));
 })
 </script>
