@@ -1,43 +1,11 @@
-<!-- pages/projects.vue -->
 <template>
-  <main class="min-h-screen bg-black text-white">
-    <!-- Hero Section -->
-     <div class="border border-white/10 w-full max-w-7xl mx-auto">
-          <ProjectsHero />
-     </div>
-
-
-    <!-- Official Projects Section -->
-    <div class="border border-white/10 w-full max-w-7xl mx-auto">
-      <ProjectSectionHeader 
-        title="Official Projects"
-        description="Professional work and client collaborations — delivering end-to-end solutions from concept to deployment."
-        icon="briefcase"
-        gradient="from-blue-500 to-purple-500"
-      />
-      <div class="border border-white/10 w-full max-w-7xl mx-auto">
-        <OfficialProjects />
-      </div>
-    </div>
-
-    <!-- Self-Work Projects Section -->
-    <div class="border border-white/10 w-full max-w-7xl mx-auto">
-      <ProjectSectionHeader 
-        title="Passion Projects"
-        description="Self-driven experiments and creative explorations — where curiosity meets innovation. Building to learn, learning to build."
-        icon="sparkles"
-        gradient="from-purple-500 to-pink-500"
-      />
-      <div class="border border-white/10 w-full max-w-7xl mx-auto">
-        <SelfWorks />
-      </div>
-    </div>
-  </main>
+<main class="fa v"><section><h2>Five things, three crafts</h2><div class="chips filter"><button aria-pressed="true">all</button><button aria-pressed="false">design</button><button aria-pressed="false">video</button><button aria-pressed="false">code</button></div><div class="wall"><article tabindex="0" data-c="design"><b class="dot">brew</b><div><strong>Dareia Coffee</strong><p><a href="/projects/dareia-coffee">Open the full case</a></p></div></article><article tabindex="0" data-c="video"><b class="dot">play</b><div><strong>CTRLPC</strong><p>TikToks about PC builds</p></div></article><article tabindex="0" data-c="code"><b class="dot">ship</b><div><strong>Progscale</strong><p>Web design and development</p></div></article><article tabindex="0" data-c="code"><b class="dot">bot</b><div><strong>AI Trading</strong><p>AI-assisted trading platform</p></div></article><article tabindex="0" data-c="design"><b class="dot">read</b><div><strong>Trading Ebook</strong><p>120 pages of editorial design</p></div></article></div></section></main>
 </template>
 
 <script setup>
-import OfficialProjects from "@/components/OfficialProjects.vue"
-import SelfWorks from "@/components/SelfWorks.vue"
-import ProjectsHero from "@/components/ProjectsHero.vue"
-import ProjectSectionHeader from "@/components/ProjectSectionHeader.vue"
+import { onMounted } from 'vue'
+onMounted(() => {
+const fs=[...document.querySelectorAll('.fa .filter button')];
+fs.forEach(b=>b.onclick=()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.fa .wall article').forEach(a=>a.hidden=b.textContent!=='all'&&a.dataset.c!==b.textContent)});
+})
 </script>

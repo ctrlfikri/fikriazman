@@ -1,42 +1,11 @@
 <template>
-  <main class="min-h-screen bg-black text-white">
-    <!-- About Hero -->
-    <div class="border border-white/10 w-full max-w-7xl mx-auto">
-      <AboutHero />
-    </div>
-
-    <!-- Timeline Edu -->
-    <div class="border border-white/10 w-full max-w-7xl mx-auto">
-      <EducationSection />
-    </div>
-
-    <!-- Who I Am Header -->
-    <div class="border border-white/10 w-full max-w-7xl mx-auto">
-      <WhoIAmHeader />
-    </div>
-
-    <!-- Who I Am -->
-    <div class="border border-white/10 w-full max-w-7xl mx-auto">
-      <WhoIAm />
-    </div>
-
-    <!-- How I Work -->
-    <div class="border border-white/10 w-full max-w-7xl mx-auto">
-      <HowIWork />
-    </div>
-
-    <!-- Why Work With Me -->
-    <div class="border border-white/10 w-full max-w-7xl mx-auto">
-      <WhyWorkWithMe />
-    </div>
-  </main>
+<main class="fa v"><section class="story"><div class="pair" data-s="0" aria-hidden="true"><i></i><i></i></div><div><article data-s="0"><h2>A curious nine-year-old.</h2><p>While other kids played games, I wanted to know how they were made.</p></article><article data-s="1"><h2>Then, design.</h2><p>I fell for taking an idea and making it look good.</p></article><article data-s="2"><h2>They overlap.</h2><p>Computers plus design is web development. Protocols and databases on one side, type and colour on the other.</p></article><article data-s="3"><h2>Ready for more.</h2><p>I want bigger projects and an ambitious team to build them with.</p></article></div></section><section><h2>How I work</h2><div class="strip" tabindex="0"><article><b>1</b><strong>Understand first</strong><p>Requirements and user needs before code.</p></article><article><b>2</b><strong>Build smart</strong><p>Clean, maintainable, ready to scale.</p></article><article><b>3</b><strong>Deliver value</strong><p>Focus on measurable results.</p></article><article><b>4</b><strong>Iterate fast</strong><p>Keep improving.</p></article></div></section><section><h2>Why me</h2><details><summary>I learn fast</summary><div><p>I adapt quickly to new stacks, tools and team workflows.</p></div></details><details><summary>I think business</summary><div><p>Code serves business goals and user value.</p></div></details><details><summary>I talk clearly</summary><div><p>Simple for stakeholders, detailed for developers.</p></div></details><details><summary>I own it</summary><div><p>From planning to deployment. If it breaks, I fix it.</p></div></details><details><summary>I ask well</summary><div><p>I seek mentorship and ask smart questions.</p></div></details><details><summary>I care</summary><div><p>Testing, documentation and clean code matter to me.</p></div></details></section></main>
 </template>
 
 <script setup>
-import AboutHero from "@/components/AboutHero.vue"
-import EducationSection from "@/components/EducationSection.vue"
-import WhoIAm from "@/components/WhoIAm.vue"
-import HowIWork from "@/components/HowIWork.vue"
-import WhyWorkWithMe from "@/components/WhyWorkWithMe.vue"
-import WhoIAmHeader from "../components/WhoIAmHeader.vue"
+import { onMounted } from 'vue'
+onMounted(() => {
+const pair=document.querySelector('.fa .pair'),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)pair.dataset.s=e.target.dataset.s}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.fa .story article').forEach(a=>io.observe(a));
+})
 </script>
