@@ -1,6 +1,6 @@
 <template>
 <div>
-<div class="fa"><nav><NuxtLink class="mark" to="/" aria-label="Fikri Azman, top">●○</NuxtLink><span class="hide">Fikri Azman, designer who codes</span><span><NuxtLink to="/projects">Work</NuxtLink><NuxtLink to="/about">About</NuxtLink><NuxtLink to="/contact">Hello</NuxtLink></span></nav></div>
+<div class="fa"><nav><NuxtLink class="mark" to="/" aria-label="Fikri Azman, top">●○</NuxtLink><span class="hide">Fikri Azman, designer who codes</span><span><NuxtLink to="/">Home</NuxtLink><NuxtLink to="/projects">Work</NuxtLink><NuxtLink to="/about">About</NuxtLink><NuxtLink to="/contact">Hello</NuxtLink></span></nav></div>
 <slot />
 <div class="fa"><footer id="hello"><h2>say hi.</h2><p>Open to web developer, graphic designer and video editor roles, remote or on-site.</p>
 <div class="links"><button class="copy">Copy my email</button><a href="mailto:fikriazmanofficial@gmail.com">fikriazmanofficial@gmail.com</a><a href="https://github.com/fikriazman" target="_blank">GitHub</a><a href="https://linkedin.com/in/fikriazman" target="_blank">LinkedIn</a><a href="https://dribbble.com/fikriazman" target="_blank">Dribbble</a></div>
@@ -66,6 +66,10 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper)}
 .fa .wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px 20px}.fa .wall article[hidden]{display:none}.fa .wall b{display:grid;place-items:center;aspect-ratio:1;background:var(--ink);color:var(--paper);font-size:80px;transition:border-radius .5s,rotate .5s;margin-bottom:14px}.fa .wall article:is(:hover,:focus) b{border-radius:50%;rotate:-12deg}.fa .wall strong{font-size:28px}
 .fa .live{font-size:clamp(32px,7vw,96px);line-height:1.1;overflow-wrap:anywhere;margin-bottom:40px;white-space:pre-wrap}.fa form{display:grid;gap:20px;max-width:640px;justify-items:start}.fa input,.fa textarea{width:100%;font:inherit;font-size:22px;color:inherit;background:none;border:0;border-bottom:2px solid var(--ink);padding:10px 0}
 @media(max-width:700px){.fa .story{display:block}.fa .pair{isolation:isolate;background:var(--paper);top:0;height:30vh;background:var(--paper);z-index:1}.fa .story article{min-height:60vh}}
+.fa:has(>nav){position:sticky;top:env(safe-area-inset-top,0px);z-index:5}@media(max-width:700px){.fa .pair{top:72px}}
 @media(max-width:600px){.fa nav .hide{display:none}}
 @media(prefers-reduced-motion:reduce){.fa :where(*){transition:none!important}html{scroll-behavior:auto}}
+.fa .screen{border:2px solid var(--ink);border-radius:20px;overflow:hidden}.fa .bar{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:2px solid var(--ink);font-size:14px}.fa .url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fa .view{aspect-ratio:16/10;position:relative;overflow:hidden;display:grid;place-items:center;color:#fff}.fa .view strong{font:900 clamp(30px,6vw,84px)/1.05 Doto,monospace;padding:6%;text-align:center}.fa .view iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;transform:scale(var(--k,1));pointer-events:none}.fa .view video{width:100%;height:100%;object-fit:cover}
+.fa .film{display:flex;gap:20px;overflow-x:auto;align-items:center;padding-block:24px;scroll-snap-type:x mandatory}.fa figure{flex:none;scroll-snap-align:start;height:420px;display:flex;flex-direction:column;gap:8px}.fa figure>:first-child{flex:1;min-height:0;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:900 24px Doto,monospace}.fa .tall>:first-child{aspect-ratio:9/16}.fa .wide>:first-child{aspect-ratio:16/9}@media(max-width:700px){.fa figure{height:300px}}
 </style>
