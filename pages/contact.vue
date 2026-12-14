@@ -1,5 +1,5 @@
 <template>
-<main class="fa v"><section><h2>Write it big.</h2><p class="live dot" aria-live="off">hello Fikri,</p><form><input name="n" required placeholder="Your name" aria-label="Your name"><textarea name="m" required rows="4" placeholder="Tell me about your idea" aria-label="Message"></textarea><button>Open in my email app</button></form></section></main>
+<main class="fa v"><section><h2>Write it <span class="box">big.</span></h2><p class="live dot" aria-live="off">hello Fikri,</p><form><input name="n" required placeholder="Your name" aria-label="Your name"><textarea name="m" required rows="4" placeholder="Tell me about your idea" aria-label="Message"></textarea><button>Open in my email app</button></form></section></main>
 </template>
 
 <script setup>

@@ -1,9 +1,9 @@
 <template>
 <main class="fa v">
-  <section class="phead"><NuxtLink to="/projects">All work</NuxtLink><div class="badge">{{ p.word }}</div><h2>{{ p.name }}</h2><p>{{ p.line }}</p><p><small>{{ p.role }}<br>{{ p.tools }}</small></p></section>
-  <section v-if="p.story"><h2>The story</h2><p>{{ p.story }}</p></section>
-  <section><h2>What I did</h2><div v-for="d in p.did" :key="d" class="row"><b>●</b><p><strong>{{ d }}</strong></p></div></section>
-  <section><h2>Gallery</h2>
+  <section class="phead"><NuxtLink to="/projects">All work</NuxtLink><div class="badge">{{ p.word }}</div><h2>{{ p.name.split(' ').slice(0, -1).join(' ') }} <span class="box">{{ p.name.split(' ').pop() }}</span></h2><p>{{ p.line }}</p><p><small>{{ p.role }}<br>{{ p.tools }}</small></p></section>
+  <section v-if="p.story"><h2>The <span class="box">story</span></h2><p>{{ p.story }}</p></section>
+  <section><h2>What I <span class="box">did</span></h2><div v-for="d in p.did" :key="d" class="row"><b>●</b><p><strong>{{ d }}</strong></p></div></section>
+  <section><h2><span class="box">Gallery</span></h2>
     <div class="film" tabindex="0">
       <figure v-for="s in p.shots" :key="p.slug + s.title" :class="s.shape">
         <div v-if="!s.src">your file here</div>
